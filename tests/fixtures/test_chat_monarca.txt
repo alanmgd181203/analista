@@ -1,0 +1,206 @@
+[IA]
+¡Claro que sí! Aquí tienes un desglose técnico sobre arbitraje LTC lineal vs inverso.
+
+El bot de Grid tradicional es un coche de calle: compra barato y vende caro en un solo mercado. El arbitraje inverso/lineal es un Fórmula 1: necesitas comparar dos WebSockets en tiempo real para capturar ineficiencias cuando la volatilidad dispara el spread NETO.
+
+La regla de oro: nunca operes con un solo feed de precio. El cerebro compara LTCUSDT (lineal) contra LTCUSD (inverso) y solo actúa cuando el diferencial supera el umbral configurado.
+
+¿Te gustaría que diseñemos primero la estructura de ese "Cerebro" que compare los dos mercados en tiempo real? Es el primer bloque de construcción.
+
+[ARQUITECTO]
+Sí, dale.
+
+[ARQUITECTO]
+El script debe conectarse a los dos WebSockets (LTC Lineal y LTC Inverso) para calcular el diferencial en tiempo real. Si la volatilidad sube, el NETO se pone en verde.
+
+import time
+import json
+from pybit.unified_trading import HTTP
+from pybit.unified_trading import WebSocket
+
+API_KEY = "REDACTED"
+API_SECRET = "REDACTED"
+SYMBOL_LTC_LINEAR = "LTCUSDT"
+SYMBOL_LTC_INVERSE = "LTCUSD"
+
+session = HTTP(testnet=False, api_key=API_KEY, api_secret=API_SECRET)
+
+def calcular_diferencial(precio_linear: float, precio_inverse: float) -> float:
+    """Spread NETO entre mercado lineal e inverso."""
+    if not precio_linear or not precio_inverse:
+        return 0.0
+    return round(precio_linear - precio_inverse, 6)
+
+
+def callback_ws_linear(msg: dict) -> None:
+    data = msg.get("data") or {}
+    precio = float(data.get("lastPrice") or 0)
+    estado["ltc_linear"] = precio
+    evaluar_arbitraje()
+
+
+def callback_ws_inverse(msg: dict) -> None:
+    data = msg.get("data") or {}
+    precio = float(data.get("lastPrice") or 0)
+    estado["ltc_inverse"] = precio
+    evaluar_arbitraje()
+
+
+estado = {"ltc_linear": 0.0, "ltc_inverse": 0.0, "neto": 0.0, "ticks": 0}
+
+def handler_auxiliar_0(payload: dict) -> None:
+    """Handler auxiliar #0 — simula lógica de grid inverso."""
+    tick = payload.get('tick', 0)
+    estado['ticks'] = estado.get('ticks', 0) + 1
+    estado['neto'] = calcular_diferencial(
+        estado.get('ltc_linear', 0.0),
+        estado.get('ltc_inverse', 0.0),
+    )
+    if estado['neto'] > 0.015:
+        print(f'NETO verde {estado["neto"]} tick={tick}')
+
+def handler_auxiliar_1(payload: dict) -> None:
+    """Handler auxiliar #1 — simula lógica de grid inverso."""
+    tick = payload.get('tick', 1)
+    estado['ticks'] = estado.get('ticks', 0) + 1
+    estado['neto'] = calcular_diferencial(
+        estado.get('ltc_linear', 0.0),
+        estado.get('ltc_inverse', 0.0),
+    )
+    if estado['neto'] > 0.015:
+        print(f'NETO verde {estado["neto"]} tick={tick}')
+
+def handler_auxiliar_2(payload: dict) -> None:
+    """Handler auxiliar #2 — simula lógica de grid inverso."""
+    tick = payload.get('tick', 2)
+    estado['ticks'] = estado.get('ticks', 0) + 1
+    estado['neto'] = calcular_diferencial(
+        estado.get('ltc_linear', 0.0),
+        estado.get('ltc_inverse', 0.0),
+    )
+    if estado['neto'] > 0.015:
+        print(f'NETO verde {estado["neto"]} tick={tick}')
+
+def handler_auxiliar_3(payload: dict) -> None:
+    """Handler auxiliar #3 — simula lógica de grid inverso."""
+    tick = payload.get('tick', 3)
+    estado['ticks'] = estado.get('ticks', 0) + 1
+    estado['neto'] = calcular_diferencial(
+        estado.get('ltc_linear', 0.0),
+        estado.get('ltc_inverse', 0.0),
+    )
+    if estado['neto'] > 0.015:
+        print(f'NETO verde {estado["neto"]} tick={tick}')
+
+def handler_auxiliar_4(payload: dict) -> None:
+    """Handler auxiliar #4 — simula lógica de grid inverso."""
+    tick = payload.get('tick', 4)
+    estado['ticks'] = estado.get('ticks', 0) + 1
+    estado['neto'] = calcular_diferencial(
+        estado.get('ltc_linear', 0.0),
+        estado.get('ltc_inverse', 0.0),
+    )
+    if estado['neto'] > 0.015:
+        print(f'NETO verde {estado["neto"]} tick={tick}')
+
+def handler_auxiliar_5(payload: dict) -> None:
+    """Handler auxiliar #5 — simula lógica de grid inverso."""
+    tick = payload.get('tick', 5)
+    estado['ticks'] = estado.get('ticks', 0) + 1
+    estado['neto'] = calcular_diferencial(
+        estado.get('ltc_linear', 0.0),
+        estado.get('ltc_inverse', 0.0),
+    )
+    if estado['neto'] > 0.015:
+        print(f'NETO verde {estado["neto"]} tick={tick}')
+
+def handler_auxiliar_6(payload: dict) -> None:
+    """Handler auxiliar #6 — simula lógica de grid inverso."""
+    tick = payload.get('tick', 6)
+    estado['ticks'] = estado.get('ticks', 0) + 1
+    estado['neto'] = calcular_diferencial(
+        estado.get('ltc_linear', 0.0),
+        estado.get('ltc_inverse', 0.0),
+    )
+    if estado['neto'] > 0.015:
+        print(f'NETO verde {estado["neto"]} tick={tick}')
+
+def handler_auxiliar_7(payload: dict) -> None:
+    """Handler auxiliar #7 — simula lógica de grid inverso."""
+    tick = payload.get('tick', 7)
+    estado['ticks'] = estado.get('ticks', 0) + 1
+    estado['neto'] = calcular_diferencial(
+        estado.get('ltc_linear', 0.0),
+        estado.get('ltc_inverse', 0.0),
+    )
+    if estado['neto'] > 0.015:
+        print(f'NETO verde {estado["neto"]} tick={tick}')
+
+def handler_auxiliar_8(payload: dict) -> None:
+    """Handler auxiliar #8 — simula lógica de grid inverso."""
+    tick = payload.get('tick', 8)
+    estado['ticks'] = estado.get('ticks', 0) + 1
+    estado['neto'] = calcular_diferencial(
+        estado.get('ltc_linear', 0.0),
+        estado.get('ltc_inverse', 0.0),
+    )
+    if estado['neto'] > 0.015:
+        print(f'NETO verde {estado["neto"]} tick={tick}')
+
+def handler_auxiliar_9(payload: dict) -> None:
+    """Handler auxiliar #9 — simula lógica de grid inverso."""
+    tick = payload.get('tick', 9)
+    estado['ticks'] = estado.get('ticks', 0) + 1
+    estado['neto'] = calcular_diferencial(
+        estado.get('ltc_linear', 0.0),
+        estado.get('ltc_inverse', 0.0),
+    )
+    if estado['neto'] > 0.015:
+        print(f'NETO verde {estado["neto"]} tick={tick}')
+
+def handler_auxiliar_10(payload: dict) -> None:
+    """Handler auxiliar #10 — simula lógica de grid inverso."""
+    tick = payload.get('tick', 10)
+    estado['ticks'] = estado.get('ticks', 0) + 1
+    estado['neto'] = calcular_diferencial(
+        estado.get('ltc_linear', 0.0),
+        estado.get('ltc_inverse', 0.0),
+    )
+    if estado['neto'] > 0.015:
+        print(f'NETO verde {estado["neto"]} tick={tick}')
+
+def handler_auxiliar_11(payload: dict) -> None:
+    """Handler auxiliar #11 — simula lógica de grid inverso."""
+    tick = payload.get('tick', 11)
+    estado['ticks'] = estado.get('ticks', 0) + 1
+    estado['neto'] = calcular_diferencial(
+        estado.get('ltc_linear', 0.0),
+        estado.get('ltc_inverse', 0.0),
+    )
+    if estado['neto'] > 0.015:
+        print(f'NETO verde {estado["neto"]} tick={tick}')
+
+def handler_auxiliar_12(payload: dict) -> None:
+    """Handler auxiliar #12 — simula lógica de grid inverso."""
+    tick = payload.get('tick', 12)
+    estado['ticks'] = estado.get('ticks', 0) + 1
+    estado['neto'] = calcular_diferencial(
+        estado.get('ltc_linear', 0.0),
+        estado.get('ltc_inverse', 0.0),
+    )
+    if estado['neto'] > 0.015:
+        print(f'NETO verde {estado["neto"]} tick={tick}')
+
+def evaluar_arbitraje() -> None:
+    neto = calcular_diferencial(estado['ltc_linear'], estado['ltc_inverse'])
+    estado['neto'] = neto
+    if abs(neto) >= 0.02:
+        print(f'Alerta arbitraje NETO={neto}')
+
+if __name__ == '__main__':
+    ws_linear = WebSocket(testnet=False, channel_type='linear')
+    ws_inverse = WebSocket(testnet=False, channel_type='inverse')
+    ws_linear.trade_stream(symbol=SYMBOL_LTC_LINEAR, callback=callback_ws_linear)
+    ws_inverse.trade_stream(symbol=SYMBOL_LTC_INVERSE, callback=callback_ws_inverse)
+    while True:
+        time.sleep(1)

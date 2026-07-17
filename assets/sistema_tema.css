@@ -1,0 +1,1114 @@
+<style>
+/* —— Ocultar chrome web de Streamlit —— */
+#MainMenu { visibility: hidden; }
+footer { visibility: hidden; }
+header[data-testid="stHeader"] {
+    background: rgba(11, 14, 20, 0.85);
+    border-bottom: 1px solid rgba(0, 229, 255, 0.12);
+}
+
+/* —— Abismo + malla neuronal ambiental —— */
+.stApp {
+    position: relative;
+    background-color: #000000;
+    background-image:
+        radial-gradient(ellipse 120% 80% at 8% 45%, rgba(0, 229, 255, 0.07) 0%, transparent 52%),
+        radial-gradient(ellipse 90% 70% at 92% 35%, rgba(0, 180, 220, 0.04) 0%, transparent 48%),
+        radial-gradient(circle at 50% 100%, rgba(0, 229, 255, 0.03) 0%, transparent 40%),
+        linear-gradient(165deg, #000000 0%, #050810 42%, #000000 100%);
+    color: #E2E8F0;
+}
+.stApp::before {
+    content: "";
+    position: fixed;
+    inset: 0;
+    pointer-events: none;
+    z-index: 0;
+    opacity: 0.24;
+    background-image:
+        radial-gradient(circle at center, rgba(0, 229, 255, 0.14) 1px, transparent 1px),
+        linear-gradient(rgba(0, 229, 255, 0.045) 1px, transparent 1px),
+        linear-gradient(90deg, rgba(0, 229, 255, 0.045) 1px, transparent 1px),
+        linear-gradient(135deg, rgba(255, 255, 255, 0.025) 1px, transparent 1px);
+    background-size: 52px 52px, 52px 52px, 52px 52px, 74px 74px;
+    animation: malla-respira 12s ease-in-out infinite alternate;
+}
+[data-testid="stAppViewContainer"],
+section[data-testid="stSidebar"],
+header[data-testid="stHeader"] {
+    position: relative;
+    z-index: 1;
+}
+@keyframes malla-respira {
+    from { opacity: 0.18; }
+    to { opacity: 0.3; }
+}
+@keyframes marco-pulso {
+    0%, 100% {
+        box-shadow:
+            0 0 40px rgba(0, 229, 255, 0.08),
+            0 0 120px rgba(0, 100, 140, 0.12) inset,
+            inset 0 0 80px rgba(0, 229, 255, 0.03);
+        border-color: rgba(0, 229, 255, 0.22);
+    }
+    50% {
+        box-shadow:
+            0 0 52px rgba(0, 229, 255, 0.14),
+            0 0 140px rgba(0, 100, 140, 0.16) inset,
+            inset 0 0 90px rgba(0, 229, 255, 0.05);
+        border-color: rgba(0, 229, 255, 0.32);
+    }
+}
+@keyframes nodo-pulso-leyenda {
+    0%, 100% { box-shadow: 0 0 8px currentColor; transform: scale(1); }
+    50% { box-shadow: 0 0 16px currentColor; transform: scale(1.12); }
+}
+@media (prefers-reduced-motion: reduce) {
+    .stApp::before,
+    .mapa-neuronal-marco,
+    .mapa-leyenda-nucleo,
+    .mapa-leyenda-monarca {
+        animation: none !important;
+    }
+}
+
+section[data-testid="stSidebar"] {
+    background-color: #0A0D12 !important;
+    background-image: linear-gradient(180deg, #0A0D12 0%, #0d1118 100%) !important;
+    border-right: 2px solid #00E5FF !important;
+    box-shadow: 2px 0 15px rgba(0, 229, 255, 0.15), 4px 0 32px rgba(0, 0, 0, 0.55) !important;
+}
+
+section[data-testid="stSidebar"] .stMarkdown,
+section[data-testid="stSidebar"] label,
+section[data-testid="stSidebar"] p {
+    color: #cbd5e1;
+}
+
+/* —— Respiro global del lienzo principal —— */
+section[data-testid="stMain"] .block-container {
+    padding-top: 1.35rem !important;
+    padding-bottom: 2rem !important;
+    max-width: 920px;
+}
+section[data-testid="stMain"] [data-testid="stVerticalBlock"] > div {
+    gap: 0.35rem;
+}
+hr,
+[data-testid="stDivider"] {
+    border: none !important;
+    border-top: 1px solid rgba(255, 255, 255, 0.08) !important;
+    margin: 1.15rem 0 !important;
+    opacity: 1 !important;
+}
+
+/* —— Marcos holográficos (cards) —— */
+.marco-sistema,
+[data-testid="stVerticalBlockBorderWrapper"] {
+    background: #1E1E24 !important;
+    border: 1px solid rgba(255, 255, 255, 0.07) !important;
+    border-radius: 8px !important;
+    padding: 1.15rem 1.25rem !important;
+    margin-bottom: 1rem !important;
+    box-shadow:
+        0 6px 24px rgba(0, 0, 0, 0.42),
+        0 1px 0 rgba(255, 255, 255, 0.04) inset !important;
+    transition: border-color 0.25s ease, box-shadow 0.25s ease;
+}
+[data-testid="stVerticalBlockBorderWrapper"]:has(.card-sala-trono-marker) {
+    background: linear-gradient(165deg, #151a22 0%, #10151c 100%) !important;
+    border: 1px solid rgba(0, 229, 255, 0.42) !important;
+    border-radius: 10px !important;
+    padding: 1.25rem 1.35rem !important;
+    margin-bottom: 1.35rem !important;
+    box-shadow:
+        0 10px 36px rgba(0, 0, 0, 0.5),
+        0 0 28px rgba(0, 229, 255, 0.09) !important;
+}
+[data-testid="stVerticalBlockBorderWrapper"]:has(.card-vista-monarca-marker) {
+    background: #1E1E24 !important;
+    border: 1px solid rgba(0, 229, 255, 0.18) !important;
+    border-radius: 10px !important;
+    padding: 1.1rem 1.25rem !important;
+    margin-bottom: 1.15rem !important;
+    box-shadow: 0 8px 28px rgba(0, 0, 0, 0.45) !important;
+}
+.card-sala-trono-marker,
+.card-vista-monarca-marker,
+.expander-utilidad-marker {
+    display: none !important;
+    height: 0 !important;
+    margin: 0 !important;
+    padding: 0 !important;
+}
+.marco-sistema:hover,
+[data-testid="stVerticalBlockBorderWrapper"]:hover {
+    border-color: rgba(0, 229, 255, 0.28) !important;
+}
+[data-testid="stVerticalBlockBorderWrapper"]:has(.card-sala-trono-marker):hover {
+    border-color: rgba(0, 229, 255, 0.55) !important;
+    box-shadow:
+        0 12px 40px rgba(0, 0, 0, 0.55),
+        0 0 32px rgba(0, 229, 255, 0.12) !important;
+}
+.sistema-header {
+    margin: 0 0 0.25rem 0;
+    padding: 0.5rem 0 0.75rem 0;
+    border-bottom: 1px solid rgba(0, 229, 255, 0.25);
+}
+.sistema-typewriter {
+    display: inline-block;
+    overflow: hidden;
+    white-space: nowrap;
+    font-size: 2rem;
+    font-weight: 700;
+    letter-spacing: 0.18em;
+    text-transform: uppercase;
+    color: #E2E8F0;
+    text-shadow: 0 0 12px rgba(0, 229, 255, 0.45);
+    animation: sistema-typing 1.4s steps(22, end) forwards;
+    max-width: 0;
+}
+.sistema-cursor {
+    display: inline-block;
+    color: #00E5FF;
+    font-size: 2rem;
+    animation: sistema-blink 0.9s step-end infinite;
+    margin-left: 2px;
+    text-shadow: 0 0 10px #00E5FF;
+}
+.sistema-subtitulo {
+    margin-top: 0.35rem;
+    font-size: 0.85rem;
+    letter-spacing: 0.08em;
+    color: #64748b;
+}
+.sistema-subtitulo span {
+    color: #00E5FF;
+}
+@keyframes sistema-typing {
+    from { max-width: 0; }
+    to { max-width: 22em; }
+}
+@keyframes sistema-blink {
+    50% { opacity: 0; }
+}
+
+/* —— Pestañas —— */
+.stTabs [data-baseweb="tab-list"] {
+    gap: 6px;
+    border-bottom: 1px solid rgba(0, 229, 255, 0.2);
+}
+.stTabs [data-baseweb="tab"] {
+    color: #64748b !important;
+    background: transparent !important;
+    border-radius: 4px 4px 0 0;
+    letter-spacing: 0.04em;
+}
+.stTabs [aria-selected="true"] {
+    color: #00E5FF !important;
+    background: rgba(0, 229, 255, 0.06) !important;
+    border-bottom: 2px solid #00E5FF !important;
+    text-shadow: 0 0 10px rgba(0, 229, 255, 0.45);
+}
+
+/* —— Lienzo principal: profundidad y paneles flotantes —— */
+section[data-testid="stMain"] [data-testid="block-container"] {
+    padding-top: 1rem;
+    padding-bottom: 2rem;
+}
+[data-testid="stTabContent"] {
+    background: linear-gradient(160deg, rgba(12, 16, 24, 0.55) 0%, rgba(8, 10, 14, 0.35) 100%);
+    border: 1px solid rgba(0, 229, 255, 0.1);
+    border-radius: 6px;
+    padding: 1rem 1.15rem 1.25rem 1.15rem;
+    margin-top: 0.35rem;
+    box-shadow: 0 8px 32px rgba(0, 0, 0, 0.35), inset 0 1px 0 rgba(0, 229, 255, 0.04);
+}
+
+/* —— Encabezados tácticos (misiones del Sistema) —— */
+section[data-testid="stMain"] h2,
+section[data-testid="stMain"] h3 {
+    border-left: 4px solid #00E5FF;
+    padding: 0.35rem 0 0.35rem 12px;
+    background: linear-gradient(90deg, rgba(0, 229, 255, 0.15) 0%, transparent 100%);
+    margin-bottom: 1rem;
+    margin-top: 0.25rem;
+    color: #E2E8F0 !important;
+    letter-spacing: 0.06em;
+    text-shadow: 0 0 12px rgba(0, 229, 255, 0.2);
+}
+
+/* —— Botones primarios (Despertar / Procesar) —— */
+.stButton > button[kind="primary"],
+.stButton > button[data-testid="baseButton-primary"],
+div[data-testid="stFormSubmitButton"] > button {
+    background: linear-gradient(180deg, #0d1117 0%, #151A22 100%) !important;
+    color: #00E5FF !important;
+    border: 1px solid #00E5FF !important;
+    border-radius: 4px !important;
+    font-weight: 600 !important;
+    letter-spacing: 0.06em !important;
+    text-transform: uppercase !important;
+    box-shadow: 0 0 10px rgba(0, 229, 255, 0.25) !important;
+    transition: box-shadow 0.2s ease, border-color 0.2s ease, transform 0.15s ease !important;
+}
+.stButton > button[kind="primary"]:hover,
+.stButton > button[data-testid="baseButton-primary"]:hover {
+    border-color: #67f0ff !important;
+    box-shadow: 0 0 18px rgba(0, 229, 255, 0.55), inset 0 0 12px rgba(0, 229, 255, 0.08) !important;
+    transform: translateY(-1px);
+}
+
+/* —— Botones secundarios —— */
+.stButton > button[kind="secondary"],
+.stButton > button:not([kind="primary"]) {
+    background: rgba(21, 26, 34, 0.9) !important;
+    color: #94a3b8 !important;
+    border: 1px solid rgba(0, 229, 255, 0.15) !important;
+}
+
+/* —— Expanders · tarjetas modulares —— */
+[data-testid="stExpander"] {
+    border: 1px solid rgba(255, 255, 255, 0.08) !important;
+    border-radius: 8px !important;
+    background: #1E1E24 !important;
+    box-shadow: 0 6px 20px rgba(0, 0, 0, 0.38) !important;
+    overflow: hidden;
+    margin-bottom: 1rem !important;
+}
+[data-testid="stExpander"]:has(.expander-utilidad-marker) {
+    background: #141418 !important;
+    border-color: rgba(255, 255, 255, 0.05) !important;
+    box-shadow: 0 2px 12px rgba(0, 0, 0, 0.32) !important;
+}
+[data-testid="stExpander"] details {
+    border: none !important;
+    background: transparent !important;
+}
+[data-testid="stExpander"] details[open] > summary {
+    border-bottom: 1px solid rgba(0, 229, 255, 0.14) !important;
+    background: rgba(0, 229, 255, 0.05) !important;
+}
+[data-testid="stExpander"]:has(.expander-utilidad-marker) details[open] > summary {
+    background: rgba(255, 255, 255, 0.03) !important;
+    border-bottom-color: rgba(255, 255, 255, 0.07) !important;
+}
+.streamlit-expanderHeader,
+[data-testid="stExpander"] summary,
+[data-testid="stExpander"] .streamlit-expanderHeader {
+    background: rgba(18, 20, 28, 0.98) !important;
+    border: none !important;
+    border-radius: 0 !important;
+    color: #E2E8F0 !important;
+    letter-spacing: 0.04em;
+    padding: 0.65rem 0.85rem !important;
+}
+[data-testid="stExpander"] .streamlit-expanderContent,
+[data-testid="stExpander"] [data-testid="stExpanderDetails"] {
+    background: rgba(14, 16, 22, 0.92) !important;
+    border: none !important;
+    border-top: 1px solid rgba(255, 255, 255, 0.06) !important;
+    padding: 0.85rem 1rem 1.1rem 1rem !important;
+}
+[data-testid="stExpander"] svg {
+    fill: #00E5FF !important;
+    opacity: 0.75;
+}
+[data-testid="stFileUploader"] {
+    padding: 0.65rem 0.75rem !important;
+    border-radius: 8px !important;
+    background: rgba(20, 20, 28, 0.65) !important;
+    border: 1px dashed rgba(255, 255, 255, 0.1) !important;
+    margin-bottom: 0.65rem !important;
+}
+[data-testid="stFileUploader"] label {
+    padding: 0.35rem 0 !important;
+}
+[data-testid="stChatMessage"] {
+    padding: 0.65rem 0.85rem !important;
+    border-radius: 8px !important;
+    margin-bottom: 0.5rem !important;
+}
+[data-testid="stVerticalBlockBorderWrapper"]:has(.card-sala-trono-marker) [data-testid="stChatMessage"] {
+    background: rgba(0, 229, 255, 0.04) !important;
+    border: 1px solid rgba(0, 229, 255, 0.1) !important;
+}
+
+/* —— Inputs —— */
+.stTextInput input,
+.stSelectbox div[data-baseweb="select"] > div {
+    background-color: #151A22 !important;
+    color: #E2E8F0 !important;
+    border-color: rgba(0, 229, 255, 0.25) !important;
+}
+
+/* —— Consola La Licuadora (terminal retroiluminada) —— */
+section[data-testid="stMain"] [data-testid="stTextArea"] textarea {
+    background-color: rgba(0, 20, 30, 0.6) !important;
+    border: 1px solid rgba(0, 229, 255, 0.4) !important;
+    color: #00E5FF !important;
+    font-family: Consolas, "Cascadia Mono", "Segoe UI", monospace !important;
+    font-size: 0.88rem !important;
+    line-height: 1.5 !important;
+    box-shadow: inset 0 0 10px rgba(0, 229, 255, 0.1) !important;
+    border-radius: 4px !important;
+}
+section[data-testid="stMain"] [data-testid="stTextArea"] textarea:focus {
+    border-color: #00E5FF !important;
+    box-shadow: inset 0 0 15px rgba(0, 229, 255, 0.3) !important;
+    outline: none !important;
+}
+section[data-testid="stSidebar"] [data-testid="stTextArea"] textarea {
+    background-color: rgba(10, 13, 18, 0.9) !important;
+    color: #94a3b8 !important;
+    border-color: rgba(0, 229, 255, 0.15) !important;
+    font-size: 0.78rem !important;
+}
+
+/* —— Métricas —— */
+[data-testid="stMetricValue"] {
+    color: #00E5FF !important;
+    text-shadow: 0 0 8px rgba(0, 229, 255, 0.35);
+}
+[data-testid="stMetricLabel"] {
+    color: #64748b !important;
+}
+
+/* —— Status / progreso —— */
+[data-testid="stStatusWidget"] {
+    border: 1px solid rgba(0, 229, 255, 0.28) !important;
+    background: rgba(11, 14, 20, 0.92) !important;
+    border-radius: 4px;
+}
+
+/* —— Alertas Streamlit → terminal Sistema —— */
+div[data-testid="stAlert"] {
+    border-radius: 4px !important;
+    border: 1px solid rgba(0, 229, 255, 0.18) !important;
+    border-left: 4px solid #00E5FF !important;
+    background: rgba(11, 14, 20, 0.96) !important;
+    color: #E2E8F0 !important;
+}
+div[data-testid="stAlert"] p,
+div[data-testid="stAlert"] span,
+div[data-testid="stAlert"] code {
+    color: #cbd5e1 !important;
+}
+div[data-testid="stAlert"] svg {
+    color: #00E5FF !important;
+    fill: #00E5FF !important;
+}
+div[data-testid="stAlert"][data-baseweb="notification"] {
+    background-color: rgba(11, 14, 20, 0.96) !important;
+}
+
+/* —— Bloques HUD inyectados —— */
+.sistema-estado {
+    margin: 0.35rem 0 0.65rem 0;
+    padding: 0.65rem 0.85rem;
+    background: rgba(8, 10, 14, 0.95);
+    border: 1px solid rgba(0, 229, 255, 0.12);
+    border-left: 4px solid #00E5FF;
+    border-radius: 2px;
+    font-family: "Segoe UI", Consolas, monospace;
+    font-size: 0.82rem;
+    line-height: 1.45;
+    color: #E2E8F0;
+    letter-spacing: 0.03em;
+}
+.sistema-estado-titulo {
+    color: #00E5FF;
+    font-weight: 600;
+    text-transform: uppercase;
+    letter-spacing: 0.08em;
+    font-size: 0.72rem;
+    margin-bottom: 0.25rem;
+}
+.sistema-estado-cuerpo {
+    color: #cbd5e1;
+}
+.sistema-estado-warn {
+    border-left-color: #f59e0b;
+}
+.sistema-estado-warn .sistema-estado-titulo {
+    color: #fbbf24;
+}
+.sistema-estado-error {
+    border-left-color: #ef4444;
+}
+.sistema-estado-error .sistema-estado-titulo {
+    color: #f87171;
+}
+
+/* —— Dashboard Ejecutivo · Vista Monarca —— */
+.monarca-dashboard {
+    display: flex;
+    gap: 1rem;
+    align-items: flex-start;
+    margin: 0 0 0.5rem 0;
+    padding: 1.1rem 1.25rem;
+    border-radius: 10px;
+    background: #1E1E24;
+    border: 1px solid rgba(255, 255, 255, 0.08);
+    box-shadow: 0 8px 28px rgba(0, 0, 0, 0.42);
+}
+.monarca-dashboard-ok {
+    border-left: 4px solid #34d399;
+    background: linear-gradient(90deg, rgba(52, 211, 153, 0.08) 0%, #1E1E24 28%);
+}
+.monarca-dashboard-warn {
+    border-left: 4px solid #fbbf24;
+    background: linear-gradient(90deg, rgba(251, 191, 36, 0.1) 0%, #1E1E24 28%);
+}
+.monarca-dashboard-error {
+    border-left: 4px solid #f87171;
+    background: linear-gradient(90deg, rgba(248, 113, 113, 0.1) 0%, #1E1E24 28%);
+}
+.monarca-dashboard-info {
+    border-left: 4px solid #38bdf8;
+    background: linear-gradient(90deg, rgba(56, 189, 248, 0.08) 0%, #1E1E24 28%);
+}
+.monarca-dashboard-emoji {
+    font-size: 2rem;
+    line-height: 1;
+    flex-shrink: 0;
+}
+.monarca-dashboard-cuerpo { flex: 1; min-width: 0; }
+.monarca-dashboard-kicker {
+    font-size: 0.68rem;
+    letter-spacing: 0.14em;
+    text-transform: uppercase;
+    color: rgba(0, 229, 255, 0.75);
+    margin-bottom: 0.25rem;
+}
+.monarca-dashboard-titulo {
+    font-size: 1.15rem;
+    font-weight: 700;
+    color: #f1f5f9;
+    margin-bottom: 0.5rem;
+}
+.monarca-dashboard-que {
+    font-size: 0.95rem;
+    color: #e2e8f0;
+    line-height: 1.45;
+    margin-bottom: 0.35rem;
+}
+.monarca-dashboard-contexto {
+    font-size: 0.82rem;
+    color: #94a3b8;
+    line-height: 1.4;
+}
+.monarca-bandeja-atencion {
+    margin: 0.75rem 0 1.15rem 0;
+    padding: 0.95rem 1.15rem;
+    background: #1E1E24;
+    border: 1px solid rgba(251, 191, 36, 0.28);
+    border-radius: 8px;
+    border-left: 4px solid #fbbf24;
+    box-shadow: 0 6px 22px rgba(0, 0, 0, 0.35);
+}
+.monarca-bandeja-atencion h4 {
+    margin: 0 0 0.5rem 0;
+    font-size: 0.78rem;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    color: #fcd34d;
+}
+.monarca-alerta-codigo-incompleto {
+    display: inline-block;
+    color: #92400e;
+    background: rgba(245, 158, 11, 0.15);
+    border: 1px solid rgba(245, 158, 11, 0.45);
+    border-radius: 4px;
+    padding: 0.25rem 0.55rem;
+    font-family: Consolas, "Segoe UI", monospace;
+    font-size: 0.72rem;
+    font-weight: 600;
+    letter-spacing: 0.02em;
+    margin-bottom: 0.45rem;
+}
+.monarca-alerta-linea {
+    font-size: 0.88rem;
+    line-height: 1.55;
+    margin: 0.35rem 0;
+    color: #e2e8f0;
+}
+.monarca-alerta-dot {
+    display: inline-block;
+    width: 0.55rem;
+    height: 0.55rem;
+    border-radius: 50%;
+    margin-right: 0.45rem;
+    vertical-align: middle;
+    box-shadow: 0 0 6px currentColor;
+}
+.monarca-dot-rojo { background: #f87171; color: #f87171; }
+.monarca-dot-amarillo { background: #fbbf24; color: #fbbf24; }
+.monarca-dot-naranja { background: #fb923c; color: #fb923c; }
+.monarca-dot-azul { background: #38bdf8; color: #38bdf8; }
+
+/* —— La Fragua: lienzo ancho + columna derecha ingesta —— */
+body.fragua-layout-active section[data-testid="stMain"] [data-testid="stMainBlockContainer"],
+body.fragua-layout-active section[data-testid="stMain"] .block-container,
+body.fragua-layout-active section[data-testid="stMain"] [data-testid="block-container"],
+section[data-testid="stMain"] [data-testid="stMainBlockContainer"]:has(.fragua-layout-full),
+section[data-testid="stMain"] [data-testid="stMainBlockContainer"]:has(.fragua-grid-marker),
+section[data-testid="stMain"]:has(.fragua-layout-full) [data-testid="stMainBlockContainer"],
+section[data-testid="stMain"]:has(.fragua-layout-full) .block-container,
+section[data-testid="stMain"]:has(.fragua-layout-full) [data-testid="block-container"] {
+    max-width: 100% !important;
+    width: 100% !important;
+    padding-left: clamp(1.75rem, 2.5vw, 2.75rem) !important;
+    padding-right: clamp(1.75rem, 2.5vw, 2.75rem) !important;
+}
+body.fragua-layout-active section[data-testid="stMain"] [data-testid="stTabContent"],
+section[data-testid="stMain"]:has(.fragua-layout-full) [data-testid="stTabContent"] {
+    max-width: none !important;
+    width: 100% !important;
+    padding-left: 0.5rem !important;
+    padding-right: 0.5rem !important;
+}
+.fragua-layout-full,
+.fragua-main-marker,
+.fragua-rail-marker,
+.fragua-grid-marker {
+    display: none !important;
+    height: 0 !important;
+    margin: 0 !important;
+    padding: 0 !important;
+}
+section[data-testid="stMain"]:has(.fragua-layout-full) [data-testid="stHorizontalBlock"]:has(.fragua-grid-marker) {
+    align-items: flex-start !important;
+    gap: 1.5rem !important;
+    width: 100% !important;
+    max-width: 100% !important;
+    padding-right: 0.35rem !important;
+}
+section[data-testid="stMain"]:has(.fragua-layout-full)
+[data-testid="stHorizontalBlock"]:has(.fragua-grid-marker) > [data-testid="stColumn"]:first-child,
+section[data-testid="stMain"]:has(.fragua-layout-full)
+[data-testid="stHorizontalBlock"]:has(.fragua-grid-marker) > [data-testid="column"]:first-child {
+    flex: 1 1 0 !important;
+    min-width: 0 !important;
+    max-width: none !important;
+    width: auto !important;
+}
+section[data-testid="stMain"]:has(.fragua-layout-full)
+[data-testid="stHorizontalBlock"]:has(.fragua-grid-marker) > [data-testid="stColumn"]:last-child,
+section[data-testid="stMain"]:has(.fragua-layout-full)
+[data-testid="stHorizontalBlock"]:has(.fragua-grid-marker) > [data-testid="column"]:last-child {
+    flex: 0 0 min(500px, 36vw) !important;
+    width: min(500px, 36vw) !important;
+    min-width: min(420px, 32vw) !important;
+    max-width: min(500px, 36vw) !important;
+}
+section[data-testid="stMain"]:has(.fragua-layout-full)
+[data-testid="stVerticalBlockBorderWrapper"]:has(.fragua-rail-marker) {
+    position: sticky !important;
+    top: 5rem;
+    max-height: calc(100vh - 5.5rem);
+    overflow-y: auto;
+    overflow-x: hidden;
+    background: linear-gradient(165deg, rgba(16, 20, 30, 0.98) 0%, rgba(9, 11, 18, 0.96) 100%) !important;
+    border: 1px solid rgba(0, 229, 255, 0.32) !important;
+    border-left: 3px solid rgba(0, 229, 255, 0.5) !important;
+    border-radius: 8px !important;
+    box-shadow: -8px 0 32px rgba(0, 0, 0, 0.45), 0 0 24px rgba(0, 229, 255, 0.06) !important;
+    padding: 1rem 1.1rem !important;
+}
+@media (max-width: 1100px) {
+    section[data-testid="stMain"]:has(.fragua-layout-full)
+    [data-testid="stHorizontalBlock"]:has(.fragua-grid-marker) {
+        flex-direction: column !important;
+    }
+    section[data-testid="stMain"]:has(.fragua-layout-full)
+    [data-testid="stHorizontalBlock"]:has(.fragua-grid-marker) > [data-testid="stColumn"]:last-child,
+    section[data-testid="stMain"]:has(.fragua-layout-full)
+    [data-testid="stHorizontalBlock"]:has(.fragua-grid-marker) > [data-testid="column"]:last-child {
+        flex: 1 1 auto !important;
+        width: 100% !important;
+        min-width: 0 !important;
+        max-width: none !important;
+    }
+    section[data-testid="stMain"]:has(.fragua-layout-full)
+    [data-testid="stVerticalBlockBorderWrapper"]:has(.fragua-rail-marker) {
+        position: static !important;
+        max-height: none;
+    }
+}
+.fragua-rail-titulo {
+    margin: 0 0 0.35rem 0;
+    font-size: 0.92rem;
+    font-weight: 700;
+    letter-spacing: 0.06em;
+    color: #e2e8f0;
+}
+.fragua-rail-subtitulo {
+    margin: 0.85rem 0 0.35rem 0;
+    font-size: 0.78rem;
+    font-weight: 600;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    color: #94a3b8;
+}
+.sistema-modulo {
+    margin: 0.12rem 0;
+    padding: 0.15rem 0;
+    font-family: Consolas, "Segoe UI", monospace;
+    font-size: 0.72rem;
+    color: #64748b;
+    letter-spacing: 0.02em;
+}
+.sistema-modulo code {
+    color: #94a3b8;
+    background: rgba(0, 229, 255, 0.06);
+    padding: 0.05rem 0.25rem;
+    border-radius: 2px;
+}
+.sistema-modulo-activo {
+    color: #00E5FF;
+    font-weight: 600;
+    margin-right: 0.35rem;
+}
+
+/* —— Panel veredictos del Juez (Bibliotecario) —— */
+.juez-panel {
+    margin: 0.75rem 0 1rem 0;
+    padding: 0.85rem 1rem;
+    background: linear-gradient(145deg, rgba(8, 12, 18, 0.95) 0%, rgba(12, 18, 28, 0.88) 100%);
+    border: 1px solid rgba(0, 229, 255, 0.22);
+    border-left: 4px solid #00E5FF;
+    border-radius: 4px;
+    box-shadow: 0 4px 20px rgba(0, 0, 0, 0.4), inset 0 1px 0 rgba(0, 229, 255, 0.06);
+}
+.juez-panel-titulo {
+    font-size: 0.72rem;
+    font-weight: 700;
+    letter-spacing: 0.14em;
+    text-transform: uppercase;
+    color: #00E5FF;
+    margin-bottom: 0.65rem;
+    text-shadow: 0 0 10px rgba(0, 229, 255, 0.35);
+}
+.juez-chips {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.4rem;
+    margin-bottom: 0.75rem;
+}
+.juez-chip {
+    display: inline-block;
+    padding: 0.2rem 0.55rem;
+    border-radius: 2px;
+    font-family: Consolas, monospace;
+    font-size: 0.68rem;
+    letter-spacing: 0.06em;
+    border: 1px solid rgba(0, 229, 255, 0.25);
+    background: rgba(0, 229, 255, 0.08);
+    color: #00E5FF;
+}
+.juez-chip-warn {
+    border-color: rgba(245, 158, 11, 0.35);
+    background: rgba(245, 158, 11, 0.1);
+    color: #fbbf24;
+}
+.juez-chip-error {
+    border-color: rgba(239, 68, 68, 0.35);
+    background: rgba(239, 68, 68, 0.1);
+    color: #f87171;
+}
+.juez-lista {
+    display: flex;
+    flex-direction: column;
+    gap: 0.35rem;
+    max-height: 220px;
+    overflow-y: auto;
+}
+.juez-fila {
+    display: grid;
+    grid-template-columns: 5.5rem 1fr;
+    gap: 0.5rem;
+    padding: 0.35rem 0.45rem;
+    border-radius: 2px;
+    background: rgba(0, 0, 0, 0.25);
+    border: 1px solid rgba(255, 255, 255, 0.04);
+    font-size: 0.75rem;
+    line-height: 1.4;
+}
+.juez-accion {
+    font-family: Consolas, monospace;
+    font-weight: 700;
+    letter-spacing: 0.05em;
+    color: #00E5FF;
+}
+.juez-accion-warn { color: #fbbf24; }
+.juez-accion-error { color: #f87171; }
+.juez-detalle {
+    color: #94a3b8;
+    word-break: break-word;
+}
+.juez-detalle code {
+    color: #cbd5e1;
+    background: rgba(0, 229, 255, 0.06);
+    padding: 0 0.2rem;
+    border-radius: 2px;
+}
+
+/* —— Barra XP del pipeline (La Fragua) —— */
+.pipeline-xp-panel {
+    margin: 0.35rem 0 0.85rem 0;
+    padding: 0.85rem 1rem 0.75rem 1rem;
+    background: rgba(6, 8, 12, 0.96);
+    border: 1px solid rgba(0, 229, 255, 0.18);
+    border-left: 4px solid #00E5FF;
+    border-radius: 3px;
+    box-shadow: 0 0 24px rgba(0, 229, 255, 0.06), inset 0 1px 0 rgba(255, 255, 255, 0.03);
+}
+.pipeline-xp-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: baseline;
+    gap: 0.75rem;
+    margin-bottom: 0.55rem;
+}
+.pipeline-xp-titulo {
+    color: #00E5FF;
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: 0.1em;
+    font-size: 0.72rem;
+}
+.pipeline-xp-counter {
+    color: #ffffff;
+    font-family: Consolas, "Segoe UI", monospace;
+    font-size: 0.82rem;
+    font-weight: 700;
+    text-shadow: 0 0 10px rgba(0, 229, 255, 0.45);
+    white-space: nowrap;
+}
+.pipeline-xp-counter span {
+    color: #64748b;
+    font-weight: 400;
+    font-size: 0.72rem;
+}
+.temporizador-barra {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.65rem 1rem;
+    margin: 0.35rem 0 0.45rem 0;
+    font-family: Consolas, "Segoe UI", monospace;
+    font-size: 0.72rem;
+    color: #94a3b8;
+}
+.temporizador-vivo strong {
+    color: #e2e8f0;
+    font-weight: 700;
+}
+.temporizador-paso.temporizador-alerta strong {
+    color: #fbbf24;
+    text-shadow: 0 0 8px rgba(251, 191, 36, 0.35);
+}
+.temporizador-paso.temporizador-alerta::after {
+    content: " · revisar si sigue vivo";
+    color: #f59e0b;
+    font-size: 0.68rem;
+}
+.pipeline-xp-track-wrap {
+    position: relative;
+    height: 14px;
+    margin-bottom: 0.45rem;
+}
+.pipeline-xp-track {
+    position: absolute;
+    inset: 0;
+    border-radius: 999px;
+    background: rgba(255, 255, 255, 0.04);
+    border: 1px solid rgba(0, 229, 255, 0.12);
+    overflow: hidden;
+}
+.pipeline-xp-fill {
+    height: 100%;
+    border-radius: 999px;
+    background: linear-gradient(90deg, #007a8a 0%, #00E5FF 55%, #a8f6ff 100%);
+    box-shadow: 0 0 14px rgba(0, 229, 255, 0.55);
+    transition: width 0.35s ease-out;
+}
+.pipeline-xp-fill-activo {
+    animation: pipeline-xp-shimmer 2.2s ease-in-out infinite;
+}
+@keyframes pipeline-xp-shimmer {
+    0%, 100% { filter: brightness(1); box-shadow: 0 0 14px rgba(0, 229, 255, 0.55); }
+    50% { filter: brightness(1.15); box-shadow: 0 0 22px rgba(0, 229, 255, 0.85); }
+}
+.pipeline-xp-ticks {
+    position: absolute;
+    inset: 0;
+    display: flex;
+    pointer-events: none;
+}
+.pipeline-xp-tick {
+    flex: 1;
+    border-right: 1px solid rgba(0, 229, 255, 0.14);
+}
+.pipeline-xp-tick:last-child { border-right: none; }
+.pipeline-xp-segmentos {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 0.35rem;
+    margin-bottom: 0.5rem;
+}
+.pipeline-xp-seg {
+    font-family: Consolas, "Segoe UI", monospace;
+    font-size: 0.62rem;
+    line-height: 1.25;
+    letter-spacing: 0.02em;
+    padding: 0.2rem 0.25rem;
+    border-radius: 2px;
+    color: #475569;
+    border: 1px solid transparent;
+    word-break: break-word;
+}
+.pipeline-xp-seg-ok {
+    color: #67f0ff;
+    border-color: rgba(0, 229, 255, 0.15);
+    background: rgba(0, 229, 255, 0.05);
+}
+.pipeline-xp-seg-activo {
+    color: #ffffff;
+    font-weight: 700;
+    border-color: rgba(0, 229, 255, 0.45);
+    background: rgba(0, 229, 255, 0.12);
+    box-shadow: 0 0 12px rgba(0, 229, 255, 0.15);
+}
+.pipeline-xp-paso {
+    color: #94a3b8;
+    font-family: Consolas, "Segoe UI", monospace;
+    font-size: 0.72rem;
+    line-height: 1.45;
+    letter-spacing: 0.02em;
+    white-space: normal;
+    word-break: break-word;
+    max-height: 3.2em;
+    overflow: hidden;
+}
+.pipeline-reingesta-tag {
+    display: inline-block;
+    color: #64748b;
+    background: rgba(100, 116, 139, 0.2);
+    border: 1px solid rgba(100, 116, 139, 0.35);
+    border-radius: 3px;
+    padding: 0.05rem 0.35rem;
+    font-size: 0.65rem;
+    font-weight: 600;
+    letter-spacing: 0.04em;
+    margin-right: 0.35rem;
+    vertical-align: baseline;
+}
+.pipeline-xp-paso strong {
+    color: #00E5FF;
+    font-weight: 700;
+}
+.pipeline-traza-panel {
+    margin-top: 0.55rem;
+    padding: 0.55rem 0.65rem;
+    max-height: 210px;
+    overflow-y: auto;
+    background: rgba(0, 0, 0, 0.55);
+    border: 1px solid rgba(0, 229, 255, 0.14);
+    border-radius: 2px;
+    font-family: Consolas, "Segoe UI", monospace;
+    font-size: 0.68rem;
+    line-height: 1.35;
+}
+.pipeline-traza-titulo {
+    color: #64748b;
+    font-size: 0.62rem;
+    text-transform: uppercase;
+    letter-spacing: 0.08em;
+    margin-bottom: 0.35rem;
+}
+.pipeline-traza-linea {
+    color: #64748b;
+    padding: 0.08rem 0;
+    border-left: 2px solid transparent;
+    padding-left: 0.35rem;
+    word-break: break-word;
+}
+.pipeline-traza-linea-ok {
+    color: #94a3b8;
+}
+.pipeline-traza-linea-activa {
+    color: #e2e8f0;
+    border-left-color: #00E5FF;
+    background: rgba(0, 229, 255, 0.06);
+}
+.pipeline-traza-vacio {
+    color: #475569;
+    font-style: italic;
+}
+
+/* —— Pre-digestor (La Fragua) —— */
+.pre-digestor-panel {
+    margin: 0.35rem 0 0.85rem 0;
+    padding: 0.85rem 1rem 0.75rem 1rem;
+    background: rgba(8, 6, 14, 0.96);
+    border: 1px solid rgba(167, 139, 250, 0.22);
+    border-left: 4px solid #a78bfa;
+    border-radius: 3px;
+}
+.pre-digestor-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: baseline;
+    gap: 0.75rem;
+    margin-bottom: 0.5rem;
+}
+.pre-digestor-titulo {
+    color: #c4b5fd;
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: 0.1em;
+    font-size: 0.72rem;
+}
+.pre-digestor-counter {
+    color: #e9d5ff;
+    font-family: Consolas, monospace;
+    font-size: 0.78rem;
+    font-weight: 700;
+}
+.pre-digestor-track {
+    height: 10px;
+    border-radius: 999px;
+    background: rgba(255, 255, 255, 0.04);
+    border: 1px solid rgba(167, 139, 250, 0.15);
+    overflow: hidden;
+    margin-bottom: 0.45rem;
+}
+.pre-digestor-fill {
+    height: 100%;
+    border-radius: 999px;
+    background: linear-gradient(90deg, #5b21b6 0%, #a78bfa 55%, #ddd6fe 100%);
+    transition: width 0.25s ease-out;
+}
+.pre-digestor-etapas {
+    display: grid;
+    grid-template-columns: repeat(7, 1fr);
+    gap: 0.25rem;
+    margin-bottom: 0.45rem;
+}
+.pre-digestor-etapa {
+    font-family: Consolas, monospace;
+    font-size: 0.58rem;
+    line-height: 1.2;
+    text-align: center;
+    padding: 0.15rem 0.1rem;
+    color: #475569;
+    border-radius: 2px;
+}
+.pre-digestor-etapa-ok {
+    color: #c4b5fd;
+    background: rgba(167, 139, 250, 0.08);
+}
+.pre-digestor-etapa-activa {
+    color: #fff;
+    font-weight: 700;
+    background: rgba(167, 139, 250, 0.18);
+    box-shadow: 0 0 8px rgba(167, 139, 250, 0.2);
+}
+.pre-digestor-paso {
+    color: #cbd5e1;
+    font-family: Consolas, monospace;
+    font-size: 0.72rem;
+    line-height: 1.4;
+    margin-bottom: 0.25rem;
+}
+.pre-digestor-pendiente {
+    color: #64748b;
+    font-family: Consolas, monospace;
+    font-size: 0.66rem;
+    line-height: 1.35;
+}
+.pre-digestor-pendiente strong {
+    color: #94a3b8;
+}
+
+/* —— Mapa neuronal (pestaña Códice) —— */
+.mapa-neuronal-marco {
+    position: relative;
+    border-radius: 8px;
+    overflow: hidden;
+    border: 1px solid rgba(0, 229, 255, 0.22);
+    box-shadow:
+        0 0 40px rgba(0, 229, 255, 0.08),
+        0 0 120px rgba(0, 100, 140, 0.12) inset,
+        inset 0 0 80px rgba(0, 229, 255, 0.03);
+    background:
+        radial-gradient(ellipse 70% 55% at 12% 50%, rgba(0, 229, 255, 0.12) 0%, transparent 58%),
+        radial-gradient(ellipse 45% 40% at 88% 42%, rgba(255, 255, 255, 0.04) 0%, transparent 50%),
+        #000000;
+    margin: 0.5rem 0 1rem 0;
+    animation: marco-pulso 7s ease-in-out infinite;
+}
+.mapa-neuronal-marco::before {
+    content: "";
+    position: absolute;
+    inset: 0;
+    pointer-events: none;
+    z-index: 0;
+    opacity: 0.32;
+    background-image:
+        radial-gradient(circle at center, rgba(0, 229, 255, 0.18) 1px, transparent 1px),
+        linear-gradient(rgba(0, 229, 255, 0.06) 1px, transparent 1px),
+        linear-gradient(90deg, rgba(0, 229, 255, 0.06) 1px, transparent 1px);
+    background-size: 44px 44px, 44px 44px, 44px 44px;
+}
+.mapa-neuronal-marco iframe {
+    position: relative;
+    z-index: 1;
+}
+.mapa-neuronal-leyenda {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.75rem 1.25rem;
+    margin: 0.35rem 0 0.85rem 0;
+    font-size: 0.72rem;
+    letter-spacing: 0.04em;
+    color: #64748b;
+}
+.mapa-neuronal-leyenda span {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.35rem;
+}
+.mapa-neuronal-leyenda i {
+    display: inline-block;
+    width: 10px;
+    height: 10px;
+    border-radius: 50%;
+    box-shadow: 0 0 8px currentColor;
+}
+.mapa-leyenda-nucleo {
+    background: #ffffff;
+    color: rgba(255,255,255,0.9);
+    animation: nodo-pulso-leyenda 5s ease-in-out infinite;
+}
+.mapa-leyenda-monarca {
+    background: #00E5FF;
+    color: rgba(0,229,255,0.9);
+    animation: nodo-pulso-leyenda 5s ease-in-out 0.8s infinite;
+}
+.mapa-leyenda-sombra { background: #0a1628; border: 1px solid #3dd9ff; color: rgba(61,217,255,0.8); }
+.mapa-leyenda-sinapsis {
+    width: 28px !important;
+    height: 2px !important;
+    border-radius: 1px;
+    background: linear-gradient(90deg, rgba(255,255,255,0.5), rgba(0,229,255,0.25));
+}
+
+/* —— Checkbox / selectbox labels —— */
+.stCheckbox label span,
+.stSelectbox label {
+    color: #cbd5e1 !important;
+}
+</style>

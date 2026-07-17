@@ -1,0 +1,70 @@
+﻿# Monarca — Escudo Anti-Consumo de Contexto (Cursor)
+# Excluye artefactos de runtime, datos crudos y dependencias que no aportan
+# a la logica central del Analista de Conversaciones.
+
+# -- Productos hermanos / legacy --
+ShadowHarmy/
+archive/
+
+# -- Runtime, estado local y bases de datos --
+data/
+*.sqlite3
+*.sqlite
+*.db
+
+# -- Conocimiento generado (salida del pipeline, no codigo fuente) --
+# Excepciones: buzon de corridas e inbox de huérfanos (indispensables para debug/fixes)
+manual_v2/
+!manual_v2/00_inbox_huerfanos.md
+!diagnostico_cursor.md
+
+# -- Fixtures, exports de chat y datos de prueba voluminosos --
+fixtures/
+tests/fixtures/*.txt
+
+# -- Assets estaticos de visualizacion (JS/CSS de terceros y tema UI) --
+lib/
+assets/
+
+# -- Bytecode y caches de herramientas Python --
+__pycache__/
+*.py[cod]
+*$py.class
+*.egg-info/
+*.dist-info/
+.mypy_cache/
+.pytest_cache/
+.ruff_cache/
+pip-wheel-metadata/
+
+# -- Entornos virtuales y secretos --
+.venv/
+venv/
+env/
+.env
+.env.*
+
+# -- Logs y archivos temporales --
+*.log
+*.tmp
+*.bak
+*.swp
+*~
+_test_lote2.txt
+test_frag.txt
+test_notif_sample.txt
+test_snip.txt
+test_voz.txt
+
+# -- Metadatos de IDE, Git y Cursor (no logica de negocio) --
+.git/
+.cursor/
+.vscode/
+.streamlit/
+
+# -- Launchers operativos (.bat); la logica vive en los .py homonimos --
+*.bat
+!logs_caja_negra/
+!diagnostico_cursor.md
+!logs_caja_negra/
+!logs_caja_negra/**

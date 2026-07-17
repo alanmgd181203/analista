@@ -1,0 +1,70 @@
+# Python
+__pycache__/
+*.py[cod]
+*$py.class
+*.egg-info/
+.venv/
+venv/
+.env
+.env.*
+.pytest_cache/
+
+# Runtime / estado local (restaurar con preparar_entorno.py)
+data/chroma/
+data/logs/
+data/checkpoints/
+data/staging_fase2/
+data/hilo_sesion.json
+data/cola_ingesta.json
+data/conflictos_pendientes/
+data/indice_maestro.json
+data/lexicon_ingesta.json
+data/maletin/
+diagnostico_cursor.md
+
+# Conversaciones y volcados personales — NUNCA al repo
+1M.txt
+*.txt.bak
+debug-*.log
+logs_caja_negra/**
+!logs_caja_negra/.gitkeep
+
+# Shadow Army / migración (vive en otro repo)
+migracion/
+ShadowHarmy/
+
+# IDE / OS (se permiten .vscode y .streamlit)
+.cursor/
+.DS_Store
+Thumbs.db
+
+# Secrets
+**/.env
+**/secrets*
+
+# Temp / pruebas locales de sesión (no unit tests/)
+_t.txt
+_test_*.txt
+test_frag.txt
+test_notif_sample.txt
+test_snip.txt
+test_voz.txt
+
+# Scripts one-shot de prueba / stress personal
+*_prueba*
+*prueba_*
+correr_*_prueba*
+duelo_prueba*
+triple_prueba*
+preparar_duelo*
+preparar_lote_prueba*
+preparar_prueba*
+preparar_corrida_stress*
+reiniciar_prueba*
+correr_ingesta_fundacional*
+correr_fundacional*
+preparar_fundacional*
+
+# Legacy bots / ejercito (otro repo)
+archive/
+monarca_env_fundacional*
